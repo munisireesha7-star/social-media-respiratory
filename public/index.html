@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sign in or create your Closeby account."
+    />
+    <meta name="theme-color" content="#EFECE6" />
+    <title>Sign In — Closeby</title>
+    <link rel="stylesheet" href="/css/closeby-auth.css" />
+    <script src="/js/closeby-auth.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-card" aria-label="Closeby account">
+        <header class="top-bar">
+          <button class="back-button" id="back-button" type="button" aria-label="Go back">
+            <span aria-hidden="true">←</span>
+          </button>
+          <span class="brand-label">CLOSEBY</span>
+          <span class="top-bar-spacer" aria-hidden="true"></span>
+        </header>
+
+        <section class="auth-view is-current" id="sign-in-view" aria-labelledby="sign-in-title">
+          <div class="heading-row">
+            <span class="user-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"></path>
+              </svg>
+            </span>
+            <h1 id="sign-in-title">Sign In</h1>
+          </div>
+
+          <form id="sign-in-form">
+            <label class="field">
+              <span class="visually-hidden">Email</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </label>
+
+            <label class="field password-field">
+              <span class="visually-hidden">Password</span>
+              <input
+                id="sign-in-password"
+                type="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                class="show-toggle"
+                type="button"
+                data-password-toggle="sign-in-password"
+                aria-pressed="false"
+              >Show</button>
+            </label>
+
+            <div class="forgot-row">
+              <a class="quiet-link" href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <button class="primary-button" type="submit">SIGN IN</button>
+            <p class="form-status" id="sign-in-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="divider" aria-label="Or">
+            <span></span>
+            <span class="divider-label">Or</span>
+            <span></span>
+          </div>
+
+          <div class="social-buttons" aria-label="Social sign in options">
+            <button class="social-button" type="button" data-provider="Google">
+              <span class="social-mark google-mark" aria-hidden="true">G</span>
+              <span>Google</span>
+            </button>
+            <button class="social-button" type="button" data-provider="Facebook">
+              <span class="social-mark facebook-mark" aria-hidden="true">f</span>
+              <span>Facebook</span>
+            </button>
+          </div>
+
+          <p class="switch-prompt">
+            New to Closeby?
+            <button class="text-button" type="button" data-show-view="sign-up">Sign Up</button>
+          </p>
+        </section>
+
+        <section
+          class="auth-view"
+          id="sign-up-view"
+          aria-labelledby="sign-up-title"
+          aria-hidden="true"
+          hidden
+          inert
+        >
+          <div class="heading-row">
+            <span class="user-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"></path>
+              </svg>
+            </span>
+            <h1 id="sign-up-title">Sign Up</h1>
+          </div>
+
+          <form id="sign-up-form">
+            <label class="field">
+              <span class="visually-hidden">Email</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </label>
+
+            <label class="field password-field">
+              <span class="visually-hidden">Create Password</span>
+              <input
+                id="create-password"
+                type="password"
+                name="password"
+                placeholder="Create Password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+              />
+              <button
+                class="show-toggle"
+                type="button"
+                data-password-toggle="create-password"
+                aria-pressed="false"
+              >Show</button>
+            </label>
+
+            <label class="field password-field">
+              <span class="visually-hidden">Confirm Password</span>
+              <input
+                id="confirm-password"
+                type="password"
+                name="confirmPassword"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+              />
+              <button
+                class="show-toggle"
+                type="button"
+                data-password-toggle="confirm-password"
+                aria-pressed="false"
+              >Show</button>
+            </label>
+
+            <button class="primary-button signup-button" type="submit">SIGN UP</button>
+            <p class="form-status" id="sign-up-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="switch-prompt signup-prompt">
+            Already have an account?
+            <button class="text-button" type="button" data-show-view="sign-in">Sign In</button>
+          </p>
+        </section>
+      </section>
+      <p class="page-note">A little closer, together.</p>
+    </main>
+  </body>
+</html>

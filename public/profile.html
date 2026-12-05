@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Get to know the people of Connectly." />
+    <title>Profile — Connectly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/ui.js" defer></script>
+    <script src="/js/notification-indicator.js" defer></script>
+    <script src="/js/profile.js" defer></script>
+  </head>
+  <body class="feed-page profile-page">
+    <div class="feed-layout profile-layout">
+      <aside class="feed-sidebar">
+        <a class="brand feed-brand" href="/feed" aria-label="Connectly home"><span class="brand-mark" aria-hidden="true">c</span><span>connectly</span></a>
+        <nav class="feed-navigation" aria-label="Main navigation">
+          <a class="feed-nav-link" href="/feed" aria-label="Home"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#home"></use></svg></span><span>Home</span></a>
+          <a class="feed-nav-link" href="/explore" aria-label="Explore"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"></use></svg></span><span>Explore</span></a>
+          <a class="feed-nav-link" href="/messages" aria-label="Messages"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#message"></use></svg></span><span>Messages</span><span class="message-badge" data-message-count hidden></span></a>
+          <a class="feed-nav-link" href="/notifications" aria-label="Notifications"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#bell"></use></svg></span><span>Notifications</span><span class="notification-badge" data-notification-count hidden></span></a>
+          <a class="feed-nav-link is-active" href="/profile" aria-current="page" aria-label="Profile" data-my-profile><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#user"></use></svg></span><span>Profile</span></a>
+          <a class="feed-nav-link" href="/feed#settings" aria-label="Settings"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#settings"></use></svg></span><span>Settings</span></a>
+        </nav>
+        <button class="feed-nav-link feed-logout" type="button" data-logout aria-label="Log out">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#logout"></use></svg></span><span>Log out</span>
+        </button>
+        <a class="sidebar-user" data-sidebar-user href="/profile">
+          <span class="avatar avatar-skeleton" aria-hidden="true"></span>
+          <span class="sidebar-user-copy"><strong>Loading profile</strong><small>@connectly</small></span>
+        </a>
+      </aside>
+
+      <main class="profile-main">
+        <header class="profile-page-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Your corner of Connectly</span>
+            <h1>Profile</h1>
+          </div>
+          <a class="profile-back-feed" href="/feed">← Back to feed</a>
+        </header>
+        <p class="profile-status" data-profile-status role="status" aria-live="polite"></p>
+
+        <section class="feed-card profile-card" aria-label="User profile">
+          <div class="profile-cover">
+            <div class="profile-cover-art" data-cover-art aria-hidden="true"><span>Make room<br />for good things.</span><i>✳</i></div>
+            <img class="profile-cover-image" data-cover-image alt="" hidden />
+          </div>
+          <div class="profile-overview">
+            <span class="avatar profile-avatar" data-profile-avatar aria-hidden="true">C</span>
+            <div class="profile-heading-copy">
+              <h2 data-profile-name>Loading profile…</h2>
+              <p data-profile-username></p>
+            </div>
+            <div class="profile-actions">
+              <button class="button button-small profile-follow-button" type="button" data-follow-button hidden>Follow</button>
+              <button class="button button-small button-secondary" type="button" data-edit-profile aria-controls="profile-editor" aria-expanded="false" hidden>Edit profile</button>
+            </div>
+          </div>
+          <div class="profile-details">
+            <p class="profile-bio" data-profile-bio></p>
+            <div class="profile-stats" aria-label="Profile statistics">
+              <span><strong data-post-count>0</strong> posts</span>
+              <button class="profile-stat-button" type="button" data-follow-list="followers" aria-controls="follow-list-dialog" aria-haspopup="dialog">
+                <strong data-followers-count>0</strong><span>followers</span>
+              </button>
+              <button class="profile-stat-button" type="button" data-follow-list="following" aria-controls="follow-list-dialog" aria-haspopup="dialog">
+                <strong data-following-count>0</strong><span>following</span>
+              </button>
+              <span class="profile-joined" data-profile-joined></span>
+            </div>
+          </div>
+        </section>
+
+        <dialog class="follow-dialog" id="follow-list-dialog" data-follow-dialog aria-labelledby="follow-list-title">
+          <div class="follow-dialog-heading">
+            <div><span class="eyebrow"><span class="eyebrow-dot"></span> Community</span><h2 id="follow-list-title" data-follow-list-title>Followers</h2></div>
+            <button class="follow-dialog-close" type="button" data-close-follow-list aria-label="Close list">×</button>
+          </div>
+          <p class="follow-list-status" data-follow-list-status role="status" aria-live="polite"></p>
+          <div class="follow-list" data-follow-list-items></div>
+        </dialog>
+
+        <section class="feed-card profile-editor" id="profile-editor" data-profile-editor hidden aria-labelledby="edit-profile-title">
+          <div class="section-heading">
+            <div><h2 id="edit-profile-title">Edit your profile</h2><p>Let people know a little more about you.</p></div>
+          </div>
+          <form class="profile-edit-form" data-profile-form>
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label for="profile-full-name">Full name</label>
+                <input id="profile-full-name" name="fullName" type="text" minlength="2" maxlength="80" autocomplete="name" required />
+              </div>
+              <div class="profile-field">
+                <label for="profile-username">Username</label>
+                <input id="profile-username" name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required />
+                <span class="profile-field-hint">3–24 letters, numbers, or underscores.</span>
+              </div>
+              <div class="profile-field profile-bio-field">
+                <label for="profile-bio">Bio</label>
+                <textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="A little about you…"></textarea>
+                <span class="profile-field-hint">Up to 160 characters.</span>
+              </div>
+              <div class="profile-media-fields">
+                <div class="profile-field">
+                  <label for="profile-image-file">Profile picture</label>
+                  <div class="profile-image-picker">
+                    <img data-profile-image-preview alt="Profile picture preview" hidden />
+                    <label class="button button-small button-secondary" for="profile-image-file">Choose image</label>
+                    <input class="profile-file-input" id="profile-image-file" name="profileImage" type="file" accept="image/jpeg,image/png,image/webp" />
+                    <span data-profile-image-name>No image selected</span>
+                  </div>
+                </div>
+                <div class="profile-field">
+                  <label for="cover-image-file">Cover image</label>
+                  <div class="profile-image-picker cover-image-picker">
+                    <img data-cover-image-preview alt="Cover image preview" hidden />
+                    <label class="button button-small button-secondary" for="cover-image-file">Choose image</label>
+                    <input class="profile-file-input" id="cover-image-file" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp" />
+                    <span data-cover-image-name>No image selected</span>
+                  </div>
+                </div>
+                <p class="profile-field-hint profile-media-hint">JPEG, PNG, or WebP · up to 5 MB each</p>
+              </div>
+            </div>
+            <div class="profile-edit-actions">
+              <button class="button button-small button-secondary" type="button" data-cancel-edit>Cancel</button>
+              <button class="button button-small" type="submit" data-save-profile>Save changes</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="profile-posts-section" aria-labelledby="profile-posts-title">
+          <div class="profile-posts-heading">
+            <div><span class="eyebrow"><span class="eyebrow-dot"></span> Moments shared</span><h2 id="profile-posts-title">Posts</h2></div>
+            <span class="profile-posts-total" data-posts-total></span>
+          </div>
+          <div class="profile-post-grid" data-profile-posts aria-live="polite">
+            <div class="feed-card profile-post-empty is-loading">Loading posts…</div>
+          </div>
+        </section>
+        <footer class="profile-footer">© <span data-current-year></span> Connectly · Made for sharing</footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Catch up one-on-one with your Connectly people." />
+    <title>Messages — Connectly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/ui.js" defer></script>
+    <script src="/js/notification-indicator.js" defer></script>
+    <script src="/js/messages.js" defer></script>
+  </head>
+  <body class="feed-page messages-page">
+    <div class="feed-layout messages-layout">
+      <aside class="feed-sidebar">
+        <a class="brand feed-brand" href="/feed" aria-label="Connectly home"><span class="brand-mark" aria-hidden="true">c</span><span>connectly</span></a>
+        <nav class="feed-navigation" aria-label="Main navigation">
+          <a class="feed-nav-link" href="/feed" aria-label="Home"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#home"></use></svg></span><span>Home</span></a>
+          <a class="feed-nav-link" href="/explore" aria-label="Explore"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"></use></svg></span><span>Explore</span></a>
+          <a class="feed-nav-link is-active" href="/messages" aria-current="page" aria-label="Messages"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#message"></use></svg></span><span>Messages</span><span class="message-badge" data-message-count hidden></span></a>
+          <a class="feed-nav-link" href="/notifications" aria-label="Notifications"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#bell"></use></svg></span><span>Notifications</span><span class="notification-badge" data-notification-count hidden></span></a>
+          <a class="feed-nav-link" href="/profile" aria-label="Profile" data-my-profile><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#user"></use></svg></span><span>Profile</span></a>
+          <a class="feed-nav-link" href="/feed#settings" aria-label="Settings"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#settings"></use></svg></span><span>Settings</span></a>
+        </nav>
+        <button class="feed-nav-link feed-logout" type="button" data-logout aria-label="Log out">
+          <span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#logout"></use></svg></span><span>Log out</span>
+        </button>
+        <a class="sidebar-user" data-sidebar-user href="/profile">
+          <span class="avatar avatar-skeleton" aria-hidden="true"></span>
+          <span class="sidebar-user-copy"><strong>Loading profile</strong><small>@connectly</small></span>
+        </a>
+      </aside>
+
+      <main class="messages-main">
+        <header class="messages-page-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> A little one-on-one</span>
+            <h1>Messages <span aria-hidden="true">✳</span></h1>
+            <p>Good conversations make the day a little brighter.</p>
+          </div>
+        </header>
+        <p class="messages-status" data-messages-status role="status" aria-live="polite"></p>
+
+        <section class="feed-card messages-shell" aria-label="Private messages">
+          <aside class="messages-inbox">
+            <div class="messages-inbox-heading">
+              <div><h2>Your conversations</h2><p>A quiet place for a good chat.</p></div>
+              <span class="messages-heading-mark" aria-hidden="true">✿</span>
+            </div>
+            <form class="message-search-form" data-message-search-form role="search">
+              <label class="sr-only" for="message-user-search">Search people to message</label>
+              <span class="message-search-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"></use></svg></span>
+              <input id="message-user-search" type="search" maxlength="80" placeholder="Find someone to message…" autocomplete="off" data-message-search />
+              <button type="button" data-clear-message-search hidden aria-label="Clear user search">×</button>
+            </form>
+            <section class="message-search-results" data-message-search-results hidden aria-label="People search results">
+              <h3>People</h3>
+              <div data-message-users></div>
+            </section>
+            <div class="conversation-list-heading"><h3>Recent</h3><span data-conversation-count></span></div>
+            <div class="conversation-list" data-conversation-list aria-live="polite">
+              <p class="message-list-placeholder is-loading">Loading your conversations…</p>
+            </div>
+          </aside>
+
+          <section class="conversation-panel" data-conversation-panel aria-label="Conversation">
+            <div class="conversation-empty" data-conversation-empty>
+              <span class="conversation-empty-icon" aria-hidden="true">✉</span>
+              <h2>Your next good conversation starts here.</h2>
+              <p>Choose someone from your conversations, or search for a person to send a message.</p>
+            </div>
+            <div class="conversation-active" data-conversation-active hidden>
+              <header class="conversation-header" data-conversation-header></header>
+              <div class="conversation-messages" data-conversation-messages role="log" aria-live="polite" aria-relevant="additions text"></div>
+              <form class="message-composer" data-message-form>
+                <label class="sr-only" for="message-body">Write a message</label>
+                <textarea id="message-body" name="body" maxlength="2000" rows="2" placeholder="Write a message…" required></textarea>
+                <div class="message-composer-footer">
+                  <span>Kind words, just between you two.</span>
+                  <button class="button button-small" type="submit" data-send-message>Send <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </section>
+        <footer class="messages-footer">© <span data-current-year></span> Connectly · Made for sharing</footer>
+      </main>
+    </div>
+  </body>
+</html>

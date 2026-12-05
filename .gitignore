@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+uploads/*
+!uploads/.gitkeep
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+secrets/
+credentials/
