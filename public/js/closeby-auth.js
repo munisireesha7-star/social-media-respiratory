@@ -90,5 +90,5 @@ document.querySelectorAll("[data-provider]").forEach((button) => {
 });
 
 if (window.location.hash === "#sign-up") {
-  showView("sign-up");
+  window.location.replace("/register.html");
 }

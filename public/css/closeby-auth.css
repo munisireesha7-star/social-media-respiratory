@@ -336,6 +336,7 @@ h1 {
   cursor: pointer;
   font-size: inherit;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .signup-button {

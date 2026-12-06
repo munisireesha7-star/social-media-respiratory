@@ -44,15 +44,27 @@ if (forgotPasswordLink) {
 }
 
 if (authForm) {
-  authForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  const isRegistration = authForm.dataset.authForm === "register";
+  const passwordInput = isRegistration ? authForm.elements.password : null;
+  const confirmPasswordInput = isRegistration ? authForm.elements.confirmPassword : null;
 
-    if (authForm.dataset.authForm === "register") {
-      const passwordInput = authForm.elements.password;
-      const confirmPasswordInput = authForm.elements.confirmPassword;
+  if (isRegistration) {
+    const validatePasswordMatch = () => {
       const passwordsMatch =
         !confirmPasswordInput.value || passwordInput.value === confirmPasswordInput.value;
 
+      confirmPasswordInput.setCustomValidity(passwordsMatch ? "" : "Passwords do not match.");
+    };
+
+    passwordInput.addEventListener("input", validatePasswordMatch);
+    confirmPasswordInput.addEventListener("input", validatePasswordMatch);
+  }
+
+  authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (isRegistration) {
+      const passwordsMatch = passwordInput.value === confirmPasswordInput.value;
       confirmPasswordInput.setCustomValidity(passwordsMatch ? "" : "Passwords do not match.");
     }
 

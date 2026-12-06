@@ -3,56 +3,131 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create an account — Connectly</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/style.css" />
+    <meta name="description" content="Create your Closeby account." />
+    <meta name="theme-color" content="#EFECE6" />
+    <title>Sign Up — Closeby</title>
+    <link rel="stylesheet" href="/css/closeby-auth.css" />
     <script src="/js/auth.js" defer></script>
   </head>
-  <body class="auth-page">
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Connectly home"><span class="brand-mark" aria-hidden="true">c</span><span>connectly</span></a>
-      <nav class="header-actions" aria-label="Account"><span class="header-prompt">Already a member?</span><a class="text-link" href="/login.html">Log in</a></nav>
-    </header>
-    <main class="auth-layout">
-      <section class="auth-card">
-        <a class="back-link" href="/">← <span>Back to home</span></a>
-        <div class="auth-heading">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> Your people are here</span>
-          <h1>Make yourself at home.</h1>
-          <p>Create an account and start connecting.</p>
-        </div>
-        <form class="auth-form" data-auth-form="register">
-          <label for="fullName">Full name</label>
-          <input id="fullName" name="fullName" type="text" placeholder="e.g. Maya Chen" autocomplete="name" minlength="2" maxlength="80" required />
-          <label for="username">Username</label>
-          <input id="username" name="username" type="text" placeholder="Choose a username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="username-hint" required />
-          <span class="field-hint" id="username-hint">3–24 letters, numbers, or underscores.</span>
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required />
-          <label for="password">Create a password</label>
-          <div class="password-field">
-            <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="72" required />
-            <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">Show</button>
+  <body>
+    <main class="auth-page">
+      <section class="auth-card" aria-label="Closeby account registration">
+        <header class="top-bar">
+          <a class="back-button" href="/" aria-label="Go back">
+            <span aria-hidden="true">←</span>
+          </a>
+          <span class="brand-label">CLOSEBY</span>
+          <span class="top-bar-spacer" aria-hidden="true"></span>
+        </header>
+
+        <section class="auth-view is-current" aria-labelledby="sign-up-title">
+          <div class="heading-row">
+            <span class="user-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"></path>
+              </svg>
+            </span>
+            <h1 id="sign-up-title">Sign Up</h1>
           </div>
-          <label for="confirmPassword">Confirm password</label>
-          <div class="password-field">
-            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" minlength="8" maxlength="72" required />
-            <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show confirm password" aria-pressed="false">Show</button>
-          </div>
-          <button class="button button-full" type="submit">Create your account <span aria-hidden="true">→</span></button>
-          <p class="form-message" data-form-message role="status" aria-live="polite"></p>
-          <p class="terms-note">By joining, you agree to keep Connectly kind and welcoming.</p>
-        </form>
-        <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+
+          <form data-auth-form="register" autocomplete="on">
+            <label class="field">
+              <span class="visually-hidden">Full name</span>
+              <input
+                id="fullName"
+                type="text"
+                name="fullName"
+                placeholder="Full Name"
+                autocomplete="name"
+                minlength="2"
+                maxlength="80"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="visually-hidden">Username</span>
+              <input
+                id="username"
+                type="text"
+                name="username"
+                placeholder="Username"
+                autocomplete="username"
+                minlength="3"
+                maxlength="24"
+                pattern="[A-Za-z0-9_]{3,24}"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="visually-hidden">Email</span>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="email"
+                inputmode="email"
+                maxlength="254"
+                required
+              />
+            </label>
+
+            <label class="field password-field">
+              <span class="visually-hidden">Create Password</span>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Create Password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+              <button
+                class="show-toggle"
+                type="button"
+                data-password-toggle="password"
+                aria-label="Show create password"
+                aria-pressed="false"
+              >Show</button>
+            </label>
+
+            <label class="field password-field">
+              <span class="visually-hidden">Confirm Password</span>
+              <input
+                id="confirmPassword"
+                type="password"
+                name="confirmPassword"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+              <button
+                class="show-toggle"
+                type="button"
+                data-password-toggle="confirmPassword"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >Show</button>
+            </label>
+
+            <button class="primary-button signup-button" type="submit">SIGN UP</button>
+            <p class="form-status" data-form-message role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="switch-prompt signup-prompt">
+            Already have an account?
+            <a class="text-button" href="/login.html">Sign In</a>
+          </p>
+        </section>
       </section>
-      <aside class="auth-aside register-aside">
-        <div class="aside-flower" aria-hidden="true">✳</div>
-        <blockquote>Your next favorite conversation starts with hello.</blockquote>
-        <span class="aside-caption">Come as you are. Find your people.</span>
-      </aside>
+      <p class="page-note">A little closer, together.</p>
     </main>
-    <footer class="site-footer auth-footer"><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true">c</span><span>connectly</span></a><span>© <span data-current-year></span> Connectly</span></footer>
   </body>
 </html>
