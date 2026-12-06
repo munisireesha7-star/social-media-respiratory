@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: connectly-social-media
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # Free-tier storage is ephemeral; app data can be lost when the service restarts.
+      - key: CONNECTLY_DATA_DIR
+        value: /tmp/connectly
